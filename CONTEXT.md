@@ -127,6 +127,8 @@ timeline and CV PDF, and the University of Oulu researcher page
 Key identifiers: ORCID 0000-0002-6594-4526 · GitHub `syedjawadakhtar` · LinkedIn `syed-jawad-akhtar`
 · Research group M3S, unit SEIS, Faculty ITEE, University of Oulu.
 
+**Repository** (2026-12-28): this is a fresh repo; the old Timeline-theme site was renamed and made private by the owner, so none of its files (old CV PDFs, Universal Analytics) are public any more.
+
 ### Open TODOs (need the owner's input)
 
 - `publications.yml`: DOI / IEEE Xplore link for the ICSA 2026 paper (currently links to Scholar).
@@ -134,6 +136,3 @@ Key identifiers: ORCID 0000-0002-6594-4526 · GitHub `syedjawadakhtar` · Linked
   checked against MDPI and Crossref on 2026-12-16. Re-check Scholar for new papers.
 - `profile.yml`: profile photo, CV PDF.
 - `talks.yml`: exact month of the HLTH Europe 2026 pitch; add slide/video links where they exist.
-- Old repo leftovers to delete when migrating: `_posts/`, `_site/`, `less/`, `font-awesome/`, `fonts/`,
-  `js/`, `img/timeline/`, `about.html`, `career.html`, `contact.html`, the old CV PDFs, and the
-  Universal Analytics ID in the old `_config.yml`.
