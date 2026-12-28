@@ -1,0 +1,40 @@
+# ---------------------------------------------------------------
+# Site settings. Personal content lives in _data/*.yml, not here.
+# ---------------------------------------------------------------
+title: "Syed Jawad Akhtar"
+description: >-
+  Doctoral researcher at the University of Oulu.
+  Digital twins, software-in-the-loop systems, robotics simulation, VR telepresence
+  and data visualisation.
+url: "https://syedjawadakhtar.github.io"
+baseurl: ""
+lang: en
+
+# Search engine ownership verification. Paste only the content="..." value
+# from Google Search Console / Bing Webmaster Tools (HTML tag method).
+google_site_verification: ""
+bing_site_verification: ""
+
+# Builds natively on GitHub Pages (Settings -> Pages -> Deploy from branch).
+markdown: kramdown
+plugins:
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - CONTEXT.md
+  - AGENTS.md
+  - CLAUDE.md
+  - UPDATING.md
+  - .preview
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - "*.pdf~"
+  - "Syed Jawad AkhtarProfile-1.pdf"
+  - "Syed Jawad Akhtar _ LinkedIn.pdf"
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }

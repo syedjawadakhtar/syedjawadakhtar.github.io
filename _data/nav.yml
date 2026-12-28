@@ -1,0 +1,6 @@
+# Links in the sticky top bar. `href` is a section id on the home page (or any URL).
+- { label: Work, href: "#work" }
+- { label: Publications, href: "#publications" }
+- { label: Talks, href: "#talks" }
+- { label: Experience, href: "#experience" }
+- { label: Contact, href: "#contact" }

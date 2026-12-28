@@ -1,0 +1,5 @@
+# Certifications and selected coursework. Newest first.
+certifications:
+  - { title: Best Practices for Building Container Images, issuer: IBM, date: 2025 }
+  - { title: "C++ Design Patterns: Creational", issuer: LinkedIn Learning, date: 2025 }
+  - { title: "Deep Learning A-Z: Hands-On Artificial Neural Networks", issuer: Udemy, date: 2020, url: "https://www.udemy.com/course/deeplearning/" }

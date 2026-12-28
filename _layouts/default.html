@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+{% include head.html %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {% include header.html %}
+  <main id="main" class="wrap">
+    {{ content }}
+  </main>
+  <footer class="wrap footer">
+    <span>© {{ site.time | date: "%Y" }} {{ site.data.profile.name }}</span>
+    <span>{{ site.data.profile.location }}</span>
+  </footer>
+</body>
+</html>

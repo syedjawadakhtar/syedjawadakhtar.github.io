@@ -1,0 +1,59 @@
+# Newest first. `authors` is plain text; your name is bolded automatically
+# when it matches `me` below. Leave doi/url empty if unknown.
+# Source of truth for author lists: Google Scholar (see profile.yml links).
+me: ["S. J. Akhtar", "Syed Jawad Akhtar"]
+
+items:
+  - title: "Evolvable Knowledge Graph Demonstration for Route Planning: Learning Through Utilization"
+    authors: "A. Teern, H. Khattak, S. J. Akhtar, N. Elgendy, T. Päivärinta"
+    venue: 2026 IEEE 23rd International Conference on Software Architecture Companion (ICSA-C)
+    year: 2026
+    type: Conference
+    doi: ""
+    url: "https://scholar.google.com/citations?user=cNXZyR4AAAAJ&hl=en"   # TODO: replace with DOI/IEEE Xplore link when available
+
+  - title: Neural Network Approaches for Computation of Soil Thermal Conductivity
+    authors: "Z. H. Rizvi, S. J. Akhtar, S. M. B. Husain, M. Khan, H. Haider, S. Naqvi, V. Tirth, F. Wuttke"
+    venue: Mathematics (MDPI), 10(21), 3957
+    year: 2022
+    type: Journal
+    doi: 10.3390/math10213957
+
+  - title: Soft and hard computation methods for estimation of the effective thermal conductivity of sands
+    authors: "Z. H. Rizvi, H. H. Zaidi, S. J. Akhtar, A. S. Sattari, F. Wuttke"
+    venue: Heat and Mass Transfer 56, 1947–1959
+    year: 2020
+    type: Journal
+    doi: 10.1007/s00231-020-02833-w
+
+  - title: Effective thermal conductivity of unsaturated soils based on deep learning algorithm
+    authors: "Z. H. Rizvi, S. J. Akhtar, W. T. Sabeeh, F. Wuttke"
+    venue: E3S Web of Conferences 205, 04006 (ICEGT 2020)
+    year: 2020
+    type: Conference
+    doi: 10.1051/e3sconf/202020504006
+
+  - title: Estimation of seismic wave velocities of metamorphic rocks using artificial neural network
+    authors: "Z. H. Rizvi, S. J. Akhtar, H. Haider, J. Follmann, F. Wuttke"
+    venue: "Materials Today: Proceedings 26, 324–330"
+    year: 2020
+    type: Conference
+    doi: 10.1016/j.matpr.2019.11.320
+
+theses:
+  - title: A motion control method for a differential drive robot based on human walking for immersive telepresence
+    degree: MSc thesis, University of Oulu
+    year: 2023
+    url: http://jultika.oulu.fi/Record/nbnfioulu-202306302814
+
+patents:
+  - title: A low cost autonomous underwater vehicle having five degrees of freedom and two thrusters
+    number: Indian Patent No. 418647
+    status: Granted
+    year: 2023
+    url: ""
+  - title: 6 pin underwater electrical connector
+    number: Indian Patent Application No. 201811027144
+    status: Filed
+    year: 2018
+    url: ""

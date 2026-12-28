@@ -1,0 +1,13 @@
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="{{ '/' | relative_url }}#top">{{ site.data.profile.name }}</a>
+    <nav aria-label="Sections">
+      {%- for n in site.data.nav %}
+      <a href="{% if n.href contains '://' %}{{ n.href }}{% else %}{{ '/' | relative_url }}{{ n.href }}{% endif %}">{{ n.label }}</a>
+      {%- endfor %}
+      {%- if site.data.profile.cv != "" %}
+      <a href="{{ site.data.profile.cv | relative_url }}">CV</a>
+      {%- endif %}
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,44 @@
+{%- assign p = site.data.profile -%}
+{%- if page.title -%}
+  {%- assign page_title = page.title | append: ' · ' | append: site.title -%}
+{%- else -%}
+  {%- assign page_title = p.seo_title | default: site.title -%}
+{%- endif -%}
+{%- assign page_desc = page.description | default: p.seo_description | default: site.description | strip_newlines | strip -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ page_desc | escape }}">
+<meta name="author" content="{{ p.name }}">
+<meta name="keywords" content="{{ p.roles | join: ', ' | escape }}, {{ p.expertise | join: ', ' | escape }}, Oulu, Finland">
+<meta name="geo.region" content="FI-14">
+<meta name="geo.placename" content="Oulu, Finland">
+{%- if site.google_site_verification and site.google_site_verification != "" %}
+<meta name="google-site-verification" content="{{ site.google_site_verification }}">
+{%- endif %}
+{%- if site.bing_site_verification and site.bing_site_verification != "" %}
+<meta name="msvalidate.01" content="{{ site.bing_site_verification }}">
+{%- endif %}
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="alternate" type="text/plain" title="LLM-readable profile" href="{{ '/llms.txt' | absolute_url }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23111'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='white' font-family='ui-monospace,monospace'>sja</text></svg>">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:description" content="{{ page_desc | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="profile:first_name" content="{{ p.given_name }}">
+<meta property="profile:last_name" content="{{ p.family_name }}">
+{%- if p.photo != "" %}
+<meta property="og:image" content="{{ p.photo | absolute_url }}">
+{%- endif %}
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ page_title | escape }}">
+<meta name="twitter:description" content="{{ page_desc | escape }}">
+
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+{% include jsonld.html %}

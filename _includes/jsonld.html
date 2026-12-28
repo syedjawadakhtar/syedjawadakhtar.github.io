@@ -1,0 +1,109 @@
+{%- comment -%}
+  Structured data (schema.org JSON-LD) for search engines and AI agents.
+  Everything is generated from _data/*.yml. Not rendered visibly.
+{%- endcomment -%}
+{%- assign p = site.data.profile -%}
+{%- assign home = '/' | absolute_url -%}
+{%- assign pid = home | append: '#person' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": {{ home | append: '#profile' | jsonify }},
+      "url": {{ home | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "dateModified": {{ site.time | date_to_xmlschema | jsonify }},
+      "mainEntity": { "@id": {{ pid | jsonify }} }
+    },
+    {
+      "@type": "Person",
+      "@id": {{ pid | jsonify }},
+      "name": {{ p.name | jsonify }},
+      "givenName": {{ p.given_name | jsonify }},
+      "familyName": {{ p.family_name | jsonify }},
+      "alternateName": ["Jawad Akhtar", "Syed Akhtar"],
+      "url": {{ home | jsonify }},
+      {%- if p.photo != "" %}
+      "image": {{ p.photo | absolute_url | jsonify }},
+      {%- endif %}
+      "jobTitle": {{ p.job_title | default: "Doctoral Researcher" | jsonify }},
+      "description": {{ p.seo_description | default: site.description | strip_newlines | strip | jsonify }},
+      "homeLocation": { "@type": "Place", "name": {{ p.location | jsonify }} },
+      "address": { "@type": "PostalAddress", "addressLocality": "Oulu", "addressCountry": "FI" },
+      "worksFor": [
+        {%- for a in p.affiliations %}
+        { "@type": "Organization", "name": {{ a.name | jsonify }}{% if a.url != "" %}, "url": {{ a.url | jsonify }}{% endif %} }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ],
+      "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Oulu", "department": "Software Engineering Research Group (M3S), Faculty of Information Technology and Electrical Engineering" },
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "University of Oulu", "address": { "@type": "PostalAddress", "addressLocality": "Oulu", "addressCountry": "FI" } },
+        { "@type": "CollegeOrUniversity", "name": "Aligarh Muslim University", "address": { "@type": "PostalAddress", "addressLocality": "Aligarh", "addressCountry": "IN" } },
+        { "@type": "HighSchool", "name": "International Indian School Jeddah", "address": { "@type": "PostalAddress", "addressLocality": "Jeddah", "addressCountry": "SA" } }
+      ],
+      "hasCredential": [
+        { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "MSc, Computer Science and Engineering", "recognizedBy": { "@type": "CollegeOrUniversity", "name": "University of Oulu" } },
+        { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "BTech, Computer Engineering", "recognizedBy": { "@type": "CollegeOrUniversity", "name": "Aligarh Muslim University" } }
+      ],
+      "knowsAbout": {{ p.expertise | jsonify }},
+      "knowsLanguage": [
+        {%- for l in p.spoken_languages %}{{ l.name | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor -%}
+      ],
+      "award": [
+        {%- for a in site.data.awards %}{{ a.title | append: ' (' | append: a.date | append: ')' | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor -%}
+      ],
+      {%- capture all_skills %}{% for g in p.skills %}{{ g[1] | join: ', ' }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}
+      "hasOccupation": [
+        {%- for r in p.roles %}
+        {
+          "@type": "Occupation",
+          "name": {{ r | jsonify }},
+          "occupationLocation": [
+            {%- for l in p.job_preferences.locations %}{ "@type": {% if l contains "Union" or l contains "Remote" %}"Place"{% else %}"Country"{% endif %}, "name": {{ l | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor -%}
+          ],
+          "skills": {{ all_skills | strip | jsonify }}
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ],
+      {%- if p.job_preferences.open %}
+      "seeks": {
+        "@type": "Demand",
+        "name": {{ p.job_preferences.employment_type | append: ' employment' | jsonify }},
+        {%- assign roles_joined = p.roles | join: ', ' %}
+        {%- assign locs_joined = p.job_preferences.locations | join: ', ' %}
+        {%- capture seek_desc %}{{ p.job_preferences.employment_type }} roles in {{ locs_joined }}{% if p.job_preferences.residency %} ({{ p.job_preferences.residency }}){% endif %}: {{ roles_joined }}{% endcapture %}
+        "description": {{ seek_desc | strip | jsonify }},
+        "itemOffered": { "@type": "Service", "name": {{ p.job_preferences.employment_type | append: ' employment' | jsonify }}, "serviceType": {{ p.roles | jsonify }} },
+        "eligibleRegion": [
+          {%- for l in p.job_preferences.locations %}{ "@type": {% if l contains "Union" or l contains "Remote" %}"Place"{% else %}"Country"{% endif %}, "name": {{ l | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor -%}
+        ]
+      },
+      {%- endif %}
+      "makesOffer": [
+        {%- for s in p.services %}
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": {{ s | jsonify }}, "provider": { "@id": {{ pid | jsonify }} }, "areaServed": "Worldwide" } }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ],
+      "sameAs": [
+        {%- assign first = true -%}
+        {%- for l in p.links -%}{%- if l.url != "" -%}{% unless first %}, {% endunless %}{{ l.url | jsonify }}{%- assign first = false -%}{%- endif -%}{%- endfor -%}
+      ]
+    }
+    {%- for pub in site.data.publications.items %},
+    {
+      "@type": "ScholarlyArticle",
+      "headline": {{ pub.title | jsonify }},
+      "name": {{ pub.title | jsonify }},
+      "datePublished": {{ pub.year | append: '' | jsonify }},
+      "isPartOf": {{ pub.venue | jsonify }},
+      {%- if pub.doi != "" %}
+      "sameAs": {{ 'https://doi.org/' | append: pub.doi | jsonify }},
+      {%- endif %}
+      "author": { "@id": {{ pid | jsonify }} }
+    }
+    {%- endfor %}
+  ]
+}
+</script>

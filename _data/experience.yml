@@ -1,0 +1,84 @@
+# Positions. Newest first. Keep `summary` to one line; details belong in projects.yml.
+# Add `kind: internship` to short placements (internships, research visits, < ~3 months):
+# they are shown in a compact 'Internships & research visits' list instead of the main timeline.
+# Add `kind: venture` to companies you founded alongside your main job: they are shown in a
+# compact 'Ventures' list below the main timeline, never in the bio or headline.
+- role: Doctoral Researcher
+  org: University of Oulu, M3S / SEIS
+  url: https://oulu.fi/en/university/faculties-and-units/faculty-information-technology-and-electrical-engineering/empirical-software-engineering-software-systems-and-services
+  date: 2026 –
+  location: Oulu, Finland
+  summary: Software-in-the-loop interoperability, digital twins and data visualisation for heavy-duty vehicles.
+
+- role: Co-founder & CTO
+  kind: venture
+  org: Clinexus
+  url: https://clinexus.fi
+  date: 2025 –
+  location: Oulu, Finland
+  summary: >-
+    Architecture and engineering of a contextual bridge for electronic health records that keeps
+    clinical context continuous for care teams. Presented at the Global Health Connector, HLTH Europe 2026.
+
+- role: Project Researcher
+  org: University of Oulu
+  url: https://www.oulu.fi/en
+  date: 2025 – 2026
+  location: Oulu, Finland
+  summary: Interoperable digital twin, 6G Visible (knowledge graphs, RLHF) and Interrob projects.
+
+- role: Co-founder & CIO
+  kind: venture
+  org: Let's Solve Analytics
+  url: https://www.letssolveanalytics.com/
+  date: 2024 –
+  location: Oulu, Finland
+  summary: >-
+    Product and software studio. Project manager for Infradyne, a construction-industry dashboard;
+    client web and app products; incubated the Clinexus spin-off.
+
+- role: Robotics Engineer → Mobile Web App Developer
+  org: Rollyy
+  url: https://rollyy.com/
+  date: 2024 – 2025
+  location: Tampere & Oulu, Finland
+  summary: Isaac Sim, ROS 2 and AWS for autonomous EV-charging robots; then the customer booking app.
+
+- role: Research Assistant
+  org: Perception Engineering group, University of Oulu
+  url: https://ubicomp.oulu.fi/research/pe/
+  date: 2022 – 2023
+  location: Oulu, Finland
+  summary: VR telepresence robots, 360° video streaming, VR factory training.
+
+- role: IT Advisory Intern
+  kind: internship
+  org: RSM Saudi Arabia
+  url: https://www.rsm.global/saudiarabia/
+  date: Aug 2021
+  location: Riyadh, Saudi Arabia
+  summary: Cybersecurity audits and vulnerability assessment / penetration testing (VAPT).
+
+- role: Summer Research Intern (research visit)
+  kind: internship
+  org: Kiel University
+  url: https://www.uni-kiel.de/en/
+  date: Jun – Aug 2019
+  location: Kiel, Germany
+  summary: Neural networks for geotechnical engineering; led to four co-authored publications.
+
+- role: Student Partner
+  kind: internship
+  org: Bolt IoT
+  url: https://www.boltiot.com/
+  date: May – Jul 2019
+  location: India
+  summary: IoT and machine-learning outreach and business development.
+
+- role: IT Intern
+  kind: internship
+  org: Saudi White Cement Company
+  url: https://sawcem.com.sa/
+  date: Jul 2018
+  location: Riyadh, Saudi Arabia
+  summary: Oracle ERP implementation and enterprise network infrastructure.

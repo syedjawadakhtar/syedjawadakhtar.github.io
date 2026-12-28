@@ -1,0 +1,1 @@
+Read [CONTEXT.md](CONTEXT.md) before making changes, and follow [UPDATING.md](UPDATING.md) for where new information goes. Content goes in `_data/*.yml`; templates stay free of personal facts. Never add visible text that solicits work.

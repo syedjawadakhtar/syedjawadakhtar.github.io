@@ -1,0 +1,11 @@
+_site/
+.preview/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+vendor/
+.bundle/
+Gemfile.lock
+# Source documents used to write the content; keep them out of the public repo.
+Syed Jawad AkhtarProfile-1.pdf
+Syed Jawad Akhtar _ LinkedIn.pdf

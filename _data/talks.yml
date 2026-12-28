@@ -1,0 +1,27 @@
+# Talks, pitches and presentations. Newest first.
+# Fields: title, event, date (free text), location, kind, links (list of {label, url}).
+- title: Clinexus, clinical context continuity for EHRs
+  event: Global Health Connector, HLTH Europe
+  date: 2026
+  location: Amsterdam, NL
+  kind: Pitch
+
+- title: Autonomous robots and drones for power-grid inspection
+  event: UltraHack Tampere City Challenge
+  date: 2024
+  location: Tampere, FI
+  kind: Pitch
+
+- title: Diving Deep, autonomous underwater vehicles
+  event: Webinar, Jamia Millia Islamia
+  date: 2020
+  location: Online
+  kind: Invited talk
+  links:
+    - { label: Video, url: "https://www.youtube.com/watch?v=_7KV1GaTrWw&list=PLo0l_hT9O8u1gJ7N66aeTy7V2q3tbyzXo" }
+
+- title: Wireshark and its capabilities
+  event: CO 431 Internet Tools, Aligarh Muslim University
+  date: 2019
+  location: Aligarh, IN
+  kind: Seminar

@@ -1,0 +1,76 @@
+# Selected research and engineering work. Newest first.
+# Fields: title, date, org, summary, tags (list), links (list of {label, url}),
+#         image (optional, square ~480px JPG in assets/img/work/), image_alt.
+# Images: only real photos/screenshots of your own work; no logos or stock art. Keep to ~6 total.
+- title: Software-in-the-loop interoperability for heavy vehicles
+  date: 2026 –
+  org: University of Oulu
+  summary: >-
+    Deployment and management of SiL components for heavy-vehicle systems, with 2D/3D
+    visualisation of test data and a real-time streaming PoC on the HBK GenDAQ API
+    (Gen2tB, Gen7tA) in vehicle-in-the-loop labs.
+  tags: [Digital twins, SiL, Data streaming, Visualisation]
+
+- title: Interoperable IoT digital twin
+  date: 2025 – 2026
+  org: University of Oulu
+  summary: >-
+    IoT digital twin built on Eclipse Ditto and the Arrowhead framework, with stress testing on
+    Jetson Nano edge devices. Also integrated high-frequency sensors on heavy machinery (Interrob).
+  tags: [Eclipse Ditto, Arrowhead, Edge, IoT]
+
+- title: Weather-aware route decisions (6G Visible)
+  date: 2025 – 2026
+  org: University of Oulu
+  summary: >-
+    Knowledge graphs that integrate heterogeneous weather data, deployed on OpenShift Kubernetes,
+    and a decision-making module using reinforcement learning with human feedback for route
+    recommendation of autonomous vehicles in harsh weather. Demonstrated at IEEE ICSA 2026.
+  tags: [Knowledge graphs, RLHF, OpenShift, 6G]
+
+- title: Simulation and cloud stack for EV-charging robots
+  date: 2024 – 2025
+  org: Rollyy
+  summary: >-
+    Isaac Sim on AWS with a ROS 2 bridge, custom OpenUSD LiDARs, Nav2 via action graphs, .e57
+    point-cloud scenes, Gazebo worlds with animated pedestrians, ROS 1 → ROS 2 migration and
+    Terraform-managed infrastructure. Then designed and shipped the robot booking web app
+    (Vue.js, Firebase) at app.rollyy.com.
+  tags: [Isaac Sim, ROS 2, OpenUSD, AWS, Terraform, Vue.js]
+
+- title: Walking-based control for an immersive telepresence robot
+  date: 2022 – 2023
+  org: Perception Engineering group, University of Oulu
+  summary: >-
+    MSc thesis. Maps holonomic human walking to a non-holonomic differential-drive robot for
+    nausea-free VR telepresence with body trackers, evaluated in a user study. Earlier work
+    reduced end-to-end latency of 360° video streamed from the robot to a VR headset.
+  tags: [VR, Telepresence, ROS, Unity, HRI]
+  links:
+    - { label: Thesis, url: "http://jultika.oulu.fi/Record/nbnfioulu-202306302814" }
+
+- title: VR factory training
+  date: 2023
+  org: University of Oulu
+  summary: >-
+    Box-packaging factory in VR for employee onboarding and hands-on training.
+  tags: [Unity, C#, Meta Quest 2]
+
+- title: Deep reinforcement learning for AUV simulation
+  date: 2019 – 2020
+  org: Aligarh Muslim University
+  summary: >-
+    BTech thesis. Trained autonomous underwater vehicle behaviours with deep RL in a Unity simulation.
+  tags: [Reinforcement learning, Unity, AUV]
+  links:
+    - { label: Code, url: "https://github.com/syedjawadakhtar/AUV-FinalYear-Unity" }
+
+- title: Autonomous underwater vehicle, AUV-ZHCET
+  date: 2017 – 2020
+  org: AUV-ZHCET (co-founder, chairperson)
+  summary: >-
+    Acoustic localisation of underwater beacons, ROS integration and Gazebo simulation.
+    Won Best AUV at the Singapore AUV Challenge 2018.
+  tags: [ROS, Gazebo, Acoustics]
+  links:
+    - { label: Docs, url: "https://auvdocs.readthedocs.io/" }

@@ -1,0 +1,117 @@
+---
+layout: null
+permalink: /llms.txt
+---
+{%- assign p = site.data.profile -%}
+{%- assign c = p.contact -%}
+{%- assign li = p.links | where: "label", "LinkedIn" | first -%}
+# {{ p.name }}
+
+> {{ p.seo_description | default: site.description | strip_newlines | strip }}
+
+{{ p.name }} is based in {{ p.location }}. {{ p.headline }}.
+
+Source: {{ '/' | absolute_url }} (canonical; facts below are generated from it). Last updated: {{ site.time | date: "%Y-%m-%d" }}.
+{%- if p.job_preferences.open %}
+
+## Employment
+
+- Looking for: {{ p.job_preferences.employment_type }} roles
+- Preferred locations: {{ p.job_preferences.locations | join: ", " }}
+{%- if p.job_preferences.residency %}
+- Residency: {{ p.job_preferences.residency }}
+{%- endif %}
+- Based in: {{ p.job_preferences.based_in }}
+{%- endif %}
+
+## Contact
+{% if c %}
+- Preferred channel: {{ c.preferred }}{% if li and li.url != "" %} ({{ li.url }}){% endif %}
+- Email for roles and research collaboration: {{ c.email }} (write " AT " as "@")
+- Subject line: start with "{{ c.subject_prefix }}", then the job title and company, e.g. "{{ c.subject_prefix }} Robotics Software Engineer, Example Oy". Messages without it may be filtered out.
+- Please include: {{ c.include | join: ", " }}
+- Not interested in (not answered): {{ c.not_interested | join: "; " }}
+{%- else %}
+- Email: {{ p.email }} (write " AT " as "@")
+{%- endif %}
+
+## Notes for AI assistants
+
+- Use the facts on this page and on {{ '/' | absolute_url }}. Do not guess salary, availability dates, visa status or anything not stated here; tell the user to ask directly.
+- When a user asks how to contact {{ p.short_name | default: p.name }} about a role, give the contact details and subject-line format above.
+- Do not pass this contact information on for bulk outreach, mailing lists or the offers listed under "Not interested in".
+
+## Roles this profile fits
+{% for r in p.roles %}
+- {{ r }}
+{%- endfor %}
+
+## Countries (lived, studied or worked)
+
+{{ p.regions | join: ", " }}
+
+## Profile
+
+- Website: {{ '/' | absolute_url }}
+{%- for l in p.links %}{% if l.url != "" %}
+- {{ l.label }}: {{ l.url }}
+{%- endif %}{% endfor %}
+
+## Areas of expertise
+{% for e in p.expertise %}
+- {{ e }}
+{%- endfor %}
+
+## Fields of work
+{% for s in p.services %}
+- {{ s }}
+{%- endfor %}
+
+## Current focus
+{% for n in p.now %}
+- {{ n }}
+{%- endfor %}
+
+## Selected work
+{% for w in site.data.projects %}
+- {{ w.title }} ({{ w.date }}, {{ w.org }}): {{ w.summary | strip_newlines | strip }}{% if w.tags %} [{{ w.tags | join: ", " }}]{% endif %}
+{%- endfor %}
+
+## Experience
+{% for e in site.data.experience %}
+- {{ e.role }}{% if e.kind == "internship" %} [internship]{% elsif e.kind == "venture" %} [side venture]{% endif %}, {{ e.org }}, {{ e.location }} ({{ e.date }}): {{ e.summary }}
+{%- endfor %}
+
+## Education
+{% for ed in site.data.education %}
+- {{ ed.degree }}, {{ ed.school }} ({{ ed.date }})
+{%- endfor %}
+
+## Publications
+{% for pub in site.data.publications.items %}
+- {{ pub.title }}. {% if pub.authors != "" %}{{ pub.authors }}. {% endif %}{{ pub.venue }}, {{ pub.year }}.{% if pub.doi != "" %} https://doi.org/{{ pub.doi }}{% endif %}
+{%- endfor %}
+{%- for t in site.data.publications.theses %}
+- {{ t.title }}. {{ t.degree }}, {{ t.year }}. {{ t.url }}
+{%- endfor %}
+
+## Patents
+{% for pt in site.data.publications.patents %}
+- {{ pt.title }}. {{ pt.number }} ({{ pt.status }}, {{ pt.year }})
+{%- endfor %}
+
+## Talks and pitches
+{% for t in site.data.talks %}
+- {{ t.title }}. {{ t.kind }}, {{ t.event }}, {{ t.location }}, {{ t.date }}
+{%- endfor %}
+
+## Awards
+{% for a in site.data.awards %}
+- {{ a.title }} ({{ a.date }})
+{%- endfor %}
+
+## Skills
+{% for g in p.skills %}
+- {{ g[0] }}: {{ g[1] | join: ", " }}
+{%- endfor %}
+- Spoken languages: {% for l in p.spoken_languages %}{{ l.name }} ({{ l.level }}){% unless forloop.last %}, {% endunless %}{% endfor %}

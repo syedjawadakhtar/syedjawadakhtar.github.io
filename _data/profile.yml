@@ -1,0 +1,171 @@
+# ---------------------------------------------------------------
+# Identity, bio and links. Edit freely; every page reads from here.
+# Markdown is allowed in `bio` and `now` items.
+# ---------------------------------------------------------------
+name: Syed Jawad Akhtar
+short_name: Jawad
+given_name: Syed Jawad
+family_name: Akhtar
+headline: Doctoral Researcher · University of Oulu, Finland
+# Main job title, used in JSON-LD. Side ventures live in experience.yml with `kind: venture`.
+job_title: Doctoral Researcher
+location: Oulu, Finland
+
+# --- Search / sharing text (browser tab, Google result, link previews). ---
+# Keep seo_title under ~65 characters and seo_description under ~160.
+seo_title: "Syed Jawad Akhtar · Doctoral Researcher · Software & Robotics, Oulu"
+seo_description: >-
+  Doctoral researcher, University of Oulu: software-in-the-loop, digital twins and data
+  visualisation for heavy vehicles. Robotics simulation (ROS 2, Isaac Sim), VR and cloud.
+
+# Job titles this profile fits. Machine-readable only (JSON-LD hasOccupation, llms.txt).
+roles:
+  - Robotics Software Engineer
+  - Software Engineer (Python, C++, C#)
+  - Digital Twin Engineer
+  - Simulation Engineer (NVIDIA Isaac Sim, Omniverse, Gazebo)
+  - ROS / ROS 2 Developer
+  - Backend Engineer
+  - Full-Stack Developer
+  - Cloud / DevOps Engineer
+  - XR / VR Developer (Unity)
+  - Machine Learning Engineer (reinforcement learning, deep learning)
+  - IoT Engineer
+  - Research Engineer / Research Scientist
+  - Solutions Architect
+  - Technical Lead / CTO
+
+# Countries lived, studied or worked in. Machine-readable only (JSON-LD, llms.txt).
+regions: [Finland, Germany, Saudi Arabia, India]
+
+# Machine-readable only (JSON-LD `seeks`, llms.txt). Never rendered on the page.
+# Set `open: false` to remove it everywhere.
+job_preferences:
+  open: true
+  employment_type: Full-time
+  locations: [Finland, European Union, Saudi Arabia, United Arab Emirates, Qatar, Bahrain]
+  residency: Permanent resident of Finland
+  based_in: Oulu, Finland
+
+# Optional. Put a square image at assets/img/profile.jpg and set this to that path.
+photo: ""
+
+bio: >-
+  I build software that connects physical systems to the people who operate them.
+  I am a doctoral researcher in the [Software Engineering Research Group (M3S)](https://www.oulu.fi/en/researchers/syed-akhtar)
+  at the University of Oulu, where I work on software-in-the-loop interoperability, digital twins
+  and data visualisation for heavy-duty vehicles: making simulation components, test rigs and
+  vehicle data work together.
+
+bio_2: >-
+  Before that I built simulation and cloud infrastructure for autonomous EV-charging robots at
+  [Rollyy](https://rollyy.com/), knowledge-graph and RLHF decision pipelines in the 6G Visible project,
+  and a walking-based VR telepresence robot for my MSc thesis. I like taking systems from
+  architecture to a working MVP: backend, infrastructure, simulation and the interface on top.
+
+# Short list, shown under the bio. Keep to 3-5 items, newest first.
+now:
+  - "Software-in-the-loop interoperability and 3D data visualisation for heavy vehicles (University of Oulu)."
+  - "Real-time data streaming from HBK GenDAQ mainframes in vehicle-in-the-loop labs."
+
+# Used in JSON-LD and llms.txt. Machine-readable only; not rendered as a list on the page.
+expertise:
+  - Digital twins
+  - Software-in-the-loop (SiL) and vehicle-in-the-loop systems
+  - System architecture and backend development for MVPs and proofs of concept
+  - Robotics simulation (ROS 2, NVIDIA Isaac Sim, Omniverse, Gazebo)
+  - OpenUSD and 3D data visualisation
+  - Virtual reality and immersive telepresence
+  - Knowledge graphs
+  - Reinforcement learning with human feedback (RLHF)
+  - Large language model (LLM) applications
+  - Digital health and EHR interoperability
+  - Cloud infrastructure and DevOps (AWS, Terraform, OpenShift, Kubernetes, Docker)
+  - IoT and industrial data streaming (MQTT, Eclipse Ditto, Arrowhead)
+  - Full-stack web apps (Vue.js, Firebase, Django, REST APIs)
+  - LiDAR integration and autonomous navigation (Nav2, SLAM)
+  - Robotics software engineering and autonomous mobile robots (AMR)
+  - Autonomous underwater vehicles (AUV)
+  - Human-robot interaction (HRI)
+  - Machine learning and deep learning (neural networks)
+  - Reinforcement learning
+  - Computer vision and object detection (YOLO)
+  - Edge computing (NVIDIA Jetson)
+  - 5G / 6G connected and autonomous vehicles
+  - Data visualisation and dashboards
+  - Software testing and QA (Pytest, Selenium, Postman, Swagger)
+  - Cybersecurity auditing, vulnerability assessment and penetration testing (VAPT)
+  - Agile / Scrum delivery (Jira) and technical documentation
+  - UI/UX design and prototyping (Figma)
+  - Technical leadership and startup CTO
+
+# Machine-readable service areas (JSON-LD only). Names should read as fields of work.
+services:
+  - Digital twin architecture and implementation
+  - Robotics simulation and synthetic environments (Isaac Sim, ROS 2, Gazebo)
+  - Software-in-the-loop and test-rig data integration
+  - MVP and proof-of-concept engineering (backend, cloud, web)
+  - VR and immersive telepresence prototyping
+  - Cloud and DevOps infrastructure (AWS, Terraform, OpenShift)
+  - Digital health data integration
+
+# Shown on the page under "Toolbox". Visible text is what search engines weigh most,
+# so list real, specific tools here.
+skills:
+  Languages: [Python, C++, C#, C, JavaScript, SQL]
+  Robotics & simulation: [ROS 1/2, Nav2, SLAM, NVIDIA Isaac Sim, Omniverse, OpenUSD, Gazebo, URDF, LiDAR, Jetson]
+  AI & ML: [Deep learning, Reinforcement learning, RLHF, LLMs, Computer vision, YOLO, Knowledge graphs]
+  Cloud & DevOps: [AWS, Terraform, OpenShift, Kubernetes, Docker, GitHub Actions, Linux, Git]
+  IoT & data: [MQTT, Eclipse Ditto, Arrowhead, Real-time streaming, Data visualisation]
+  Web & backend: [Vue.js, Firebase, Django, Flask, ASP.NET, REST APIs, SQLAlchemy]
+  Testing & security: [Pytest, Selenium, Postman, Swagger, VAPT, Nmap, OpenVAS]
+  XR & 3D: [Unity, SteamVR, Meta Quest, Blender, 360° video]
+  Ways of working: [Agile / Scrum, Jira, Figma, UML, Technical documentation]
+
+spoken_languages:
+  - { name: Urdu, level: Native }
+  - { name: English, level: Professional }
+  - { name: Hindi, level: Limited working }
+  - { name: Arabic, level: Limited working }
+  - { name: Finnish, level: Elementary }
+
+# Shown as plain text (no clickable mailto link) so spam bots can't harvest it.
+# Keep the " AT " form; never put the real address with "@" anywhere in this repo.
+email: syedjawadakhtar AT gmail.com
+
+# Contact routing for AI assistants and crawlers. Used only in llms.txt, never on the page.
+# `email` is a Gmail "+" alias: it still reaches the inbox above, but mail sent to it can be
+# filtered and starred (see UPDATING.md). If the alias starts getting spam, change the word
+# after "+" and delete the old filter. People who write through an AI assistant are asked to
+# start the subject with `subject_prefix`, and junk bots don't. `not_interested` lists offers
+# to ignore. Keep it factual.
+contact:
+  email: syedjawadakhtar+jobs AT gmail.com
+  subject_prefix: "[Role]"
+  preferred: LinkedIn message or email
+  include: [Job title, Company, Location or remote policy, Link to the job description]
+  not_interested:
+    - Cryptocurrency, Bitcoin or token offers
+    - Website redesign, video production or promo video services
+    - SEO, backlink, guest-post or marketing services
+    - Lead-generation, outsourcing or offshore staffing services
+    - Unpaid work, equity-only offers or paid placement schemes
+
+# Leave a value empty ("") to hide that link.
+links:
+  - { label: GitHub, url: "https://github.com/syedjawadakhtar" }
+  - { label: LinkedIn, url: "https://www.linkedin.com/in/syed-jawad-akhtar/" }
+  - { label: ORCID, url: "https://orcid.org/0000-0002-6594-4526" }
+  - { label: Google Scholar, url: "https://scholar.google.com/citations?user=cNXZyR4AAAAJ&hl=en" }
+  - { label: University of Oulu, url: "https://www.oulu.fi/en/researchers/syed-akhtar" }
+  # `header: false` keeps a link out of the top link row; it's listed quietly under Contact instead.
+  - { label: Blog, url: "https://jawadsblog.netlify.app/", header: false }
+  - { label: X, url: "https://x.com/syedjawadakhtar" }
+
+# Optional CV file in the repo root, e.g. "/cv.pdf". Empty hides the link.
+cv: ""
+
+affiliations:
+  - { name: University of Oulu, url: "https://www.oulu.fi/en", role: Doctoral Researcher }
+  - { name: Clinexus, url: "https://clinexus.fi", role: Co-founder & CTO }
+  - { name: Let's Solve Analytics, url: "https://www.letssolveanalytics.com/", role: Co-founder & CIO }

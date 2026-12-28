@@ -1,0 +1,205 @@
+---
+layout: default
+---
+{%- assign p = site.data.profile -%}
+{%- assign pubs = site.data.publications -%}
+
+<header class="intro" id="top">
+  {%- if p.photo != "" %}
+  <img class="avatar" src="{{ p.photo | relative_url }}" alt="{{ p.name }}" width="96" height="96">
+  {%- endif %}
+  <h1>{{ p.name }}</h1>
+  <p class="headline">{{ p.headline }}</p>
+  <div class="bio">
+    {{ p.bio | markdownify }}
+    {{ p.bio_2 | markdownify }}
+  </div>
+  <p class="links">
+    <span class="email">{{ p.email }}</span>
+    {%- for l in p.links %}{% if l.url != "" and l.header != false %}
+    <a href="{{ l.url }}" rel="me noopener">{{ l.label }}</a>
+    {%- endif %}{% endfor %}
+    {%- if p.cv != "" %}
+    <a href="{{ p.cv | relative_url }}">CV</a>
+    {%- endif %}
+  </p>
+</header>
+
+<section id="now">
+  <h2>Now</h2>
+  <ul class="plain">
+    {%- for n in p.now %}
+    <li>{{ n | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section id="work">
+  <h2>Selected work</h2>
+  {%- for w in site.data.projects %}
+  <article class="row{% if w.image %} has-img{% endif %}">
+    <div class="when">{{ w.date }}</div>
+    <div>
+      <h3>{{ w.title }}</h3>
+      <p class="meta">{{ w.org }}</p>
+      <p>{{ w.summary }}</p>
+      {%- if w.tags or w.links %}
+      <p class="tags">
+        {%- for t in w.tags %}<span>{{ t }}</span>{% endfor -%}
+        {%- for l in w.links %}<a href="{{ l.url }}">{{ l.label }} ↗</a>{% endfor -%}
+      </p>
+      {%- endif %}
+    </div>
+    {%- if w.image %}
+    <img class="thumb" src="{{ w.image | relative_url }}" alt="{{ w.image_alt | default: w.title }}" loading="lazy" width="240" height="240">
+    {%- endif %}
+  </article>
+  {%- endfor %}
+</section>
+
+<section id="publications">
+  <h2>Publications</h2>
+  {%- for pub in pubs.items %}
+  {%- assign authors = pub.authors -%}
+  {%- for m in pubs.me %}{% capture bold %}<strong>{{ m }}</strong>{% endcapture %}{% assign authors = authors | replace: m, bold %}{% endfor -%}
+  <div class="row">
+    <div class="when">{{ pub.year }}</div>
+    <div>
+      <h3>{% if pub.doi != "" %}<a href="https://doi.org/{{ pub.doi }}">{{ pub.title }}</a>{% elsif pub.url %}<a href="{{ pub.url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
+      {%- if authors != "" %}<p class="meta">{{ authors }}</p>{% endif %}
+      <p class="meta"><em>{{ pub.venue }}</em></p>
+    </div>
+  </div>
+  {%- endfor %}
+  {%- for t in pubs.theses %}
+  <div class="row">
+    <div class="when">{{ t.year }}</div>
+    <div>
+      <h3><a href="{{ t.url }}">{{ t.title }}</a></h3>
+      <p class="meta"><em>{{ t.degree }}</em></p>
+    </div>
+  </div>
+  {%- endfor %}
+
+  <h2 class="sub" id="patents">Patents</h2>
+  {%- for pt in pubs.patents %}
+  <div class="row">
+    <div class="when">{{ pt.year }}</div>
+    <div>
+      <h3>{% if pt.url != "" %}<a href="{{ pt.url }}">{{ pt.title }}</a>{% else %}{{ pt.title }}{% endif %}</h3>
+      <p class="meta">{{ pt.number }} · {{ pt.status }}</p>
+    </div>
+  </div>
+  {%- endfor %}
+</section>
+
+<section id="talks">
+  <h2>Talks &amp; pitches</h2>
+  {%- for t in site.data.talks %}
+  <div class="row">
+    <div class="when">{{ t.date }}</div>
+    <div>
+      <h3>{{ t.title }}</h3>
+      <p class="meta">{{ t.kind }} · {{ t.event }} · {{ t.location }}
+        {%- for l in t.links %} · <a href="{{ l.url }}">{{ l.label }} ↗</a>{% endfor %}</p>
+    </div>
+  </div>
+  {%- endfor %}
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  {%- assign main_roles = site.data.experience | where_exp: "e", "e.kind == nil" -%}
+  {%- assign venture_roles = site.data.experience | where: "kind", "venture" -%}
+  {%- assign short_roles = site.data.experience | where: "kind", "internship" -%}
+  {%- for e in main_roles %}
+  <div class="row">
+    <div class="when">{{ e.date }}</div>
+    <div>
+      <h3>{{ e.role }} <span class="muted">· {% if e.url %}<a href="{{ e.url }}">{{ e.org }}</a>{% else %}{{ e.org }}{% endif %}</span></h3>
+      {%- if e.location %}<p class="meta">{{ e.location }}</p>{% endif %}
+      <p>{{ e.summary }}</p>
+    </div>
+  </div>
+  {%- endfor %}
+
+  {%- if venture_roles.size > 0 %}
+  <h2 class="sub" id="ventures">Ventures</h2>
+  {%- for e in venture_roles %}
+  <div class="row compact">
+    <div class="when">{{ e.date }}</div>
+    <div>{% if e.url %}<a href="{{ e.url }}">{{ e.org }}</a>{% else %}{{ e.org }}{% endif %} <span class="muted">· {{ e.role }}.</span> {{ e.summary }}</div>
+  </div>
+  {%- endfor %}
+  {%- endif %}
+
+  {%- if short_roles.size > 0 %}
+  <h2 class="sub" id="internships">Internships &amp; research visits</h2>
+  {%- for e in short_roles %}
+  <div class="row compact">
+    <div class="when">{{ e.date }}</div>
+    <div>{{ e.role }} <span class="muted">· {% if e.url %}<a href="{{ e.url }}">{{ e.org }}</a>{% else %}{{ e.org }}{% endif %}, {{ e.location }}.</span> {{ e.summary }}</div>
+  </div>
+  {%- endfor %}
+  {%- endif %}
+
+  <h2 class="sub">Education</h2>
+  {%- for ed in site.data.education %}
+  <div class="row">
+    <div class="when">{{ ed.date }}</div>
+    <div>
+      <h3>{{ ed.degree }} <span class="muted">· {% if ed.url %}<a href="{{ ed.url }}">{{ ed.school }}</a>{% else %}{{ ed.school }}{% endif %}</span></h3>
+      {%- if ed.note != "" %}<p>{{ ed.note }}</p>{% endif %}
+    </div>
+  </div>
+  {%- endfor %}
+</section>
+
+<section id="more">
+  <h2 id="awards">Awards</h2>
+  {%- for a in site.data.awards %}
+  <div class="row compact">
+    <div class="when">{{ a.date }}</div>
+    <div>{% if a.url %}<a href="{{ a.url }}">{{ a.title }}</a>{% else %}{{ a.title }}{% endif %}</div>
+  </div>
+  {%- endfor %}
+
+  <h2 class="sub">Courses &amp; certifications</h2>
+  {%- for c in site.data.courses.certifications %}
+  <div class="row compact">
+    <div class="when">{{ c.date }}</div>
+    <div>{% if c.url %}<a href="{{ c.url }}">{{ c.title }}</a>{% else %}{{ c.title }}{% endif %}{% if c.issuer != "" %} <span class="muted">· {{ c.issuer }}</span>{% endif %}</div>
+  </div>
+  {%- endfor %}
+  {%- for cw in site.data.courses.coursework %}
+  <div class="row compact">
+    <div class="when"></div>
+    <div><span class="muted">{{ cw.school }}:</span> {{ cw.courses | join: ", " }}</div>
+  </div>
+  {%- endfor %}
+
+  <h2 class="sub">Community</h2>
+  {%- for s in site.data.service %}
+  <div class="row compact">
+    <div class="when">{{ s.date }}</div>
+    <div>{{ s.title }} <span class="muted">· {% if s.url %}<a href="{{ s.url }}">{{ s.org }}</a>{% else %}{{ s.org }}{% endif %}</span></div>
+  </div>
+  {%- endfor %}
+
+  <h2 class="sub">Toolbox</h2>
+  <dl class="skills">
+    {%- for g in p.skills %}
+    <dt>{{ g[0] }}</dt><dd>{{ g[1] | join: " · " }}</dd>
+    {%- endfor %}
+    <dt>Spoken</dt><dd>{% for l in p.spoken_languages %}{{ l.name }} <span class="muted">({{ l.level | downcase }})</span>{% unless forloop.last %} · {% endunless %}{% endfor %}</dd>
+  </dl>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>The best way to reach me is email: <span class="email">{{ p.email }}</span>.</p>
+  {%- assign quiet = p.links | where: "header", false %}
+  {%- if quiet.size > 0 %}
+  <p class="meta">{% for l in quiet %}{% if l.url != "" %}<a href="{{ l.url }}" rel="me noopener">{{ l.label }}</a>{% unless forloop.last %} · {% endunless %}{% endif %}{% endfor %}</p>
+  {%- endif %}
+</section>
