@@ -4,13 +4,21 @@
 me: ["S. J. Akhtar", "Syed Jawad Akhtar"]
 
 items:
+- title: "Pragmatic Interoperability for Edge-Based DT-CPS"
+    authors: "A. Sarthak, S. J. Akhtar, J. Anttila, E. Negri, T. Päivärinta"
+    venue: 2027 IEEE International Conference on Industrial Technology
+    year: 2027
+    type: Conference Accepted
+    doi: ""
+    url: ""
+    
   - title: "Evolvable Knowledge Graph Demonstration for Route Planning: Learning Through Utilization"
     authors: "A. Teern, H. Khattak, S. J. Akhtar, N. Elgendy, T. Päivärinta"
     venue: 2026 IEEE 23rd International Conference on Software Architecture Companion (ICSA-C)
     year: 2026
     type: Conference
-    doi: ""
-    url: "https://scholar.google.com/citations?user=cNXZyR4AAAAJ&hl=en"   # TODO: replace with DOI/IEEE Xplore link when available
+    doi: "https://doi.org/10.1109/ICSA-C68850.2026.00102"
+    url: ""
 
   - title: Neural Network Approaches for Computation of Soil Thermal Conductivity
     authors: "Z. H. Rizvi, S. J. Akhtar, S. M. B. Husain, M. Khan, H. Haider, S. Naqvi, V. Tirth, F. Wuttke"
